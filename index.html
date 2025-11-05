@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css" />
+    
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="title">
+          <h1>ROCK<br />PAPER<br />SCISSORS</h1>
+        </div>
+        <div class="scoreboard">
+          <div class="score-box">
+            <p>COMPUTER SCORE</p>
+            <h2 id="computer-score">0</h2>
+          </div>
+          <div class="score-box">
+            <p>YOUR SCORE</p>
+            <h2 id="user-score">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-area" id="game">
+        <div class="line line1"></div>
+        <div class="line line2"></div>
+        <div class="line line3"></div>
+
+        <div class="choice paper" data-choice="paper">
+          <img src="./paper.png" alt="paper" />
+        </div>
+        <div class="choice scissors" data-choice="scissors">
+          <img src="./scissors.png" alt="scissors" />
+        </div>
+        <div class="choice rock" data-choice="rock">
+          <img src="./rock.png" alt="rock" />
+        </div>
+      </div>
+
+      <div class="result-screen hide" id="result">
+        <div class="result-pick">
+          <p>YOU PICKED</p>
+          <div id="user-pick"></div>
+        </div>
+        <div class="result-text">
+          <h2 id="result-message">YOU WIN AGAINST PC</h2>
+          <button id="play-again">PLAY AGAIN</button>
+          <button id="next">NEXT</button>
+        </div>
+        <div class="result-pick">
+          <p>PC PICKED</p>
+          <div id="computer-pick"></div>
+        </div>
+      </div>
+      <!-- Rules Section -->
+      <div class="rules-container">
+        <div class="rules-box hide" id="rules-box">
+          <h3>Game Rules</h3>
+          <ul>
+            <li>
+              Rock beats scissors, scissors beat paper, and paper beats rock.
+            </li>
+            <li>
+              Agree ahead of time whether you’ll count off “rock, paper,
+              scissors, shoot” or just “rock, paper, scissors.”
+            </li>
+            <li>
+              Use rock, paper, scissors to settle minor decisions or simply play
+              to pass the time.
+            </li>
+            <li>
+              If both players lay down the same hand, each player lays down
+              another hand.
+            </li>
+          </ul>
+          <button id="close-rules">X</button>
+        </div>
+        <button id="open-rules">RULES</button>
+      </div>
+    </div>
+      <div class="final-screen hide" id="final">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="final-content">
+        <img src="./winner.png" width="120px" height="100px" alt="winner" />
+        <h1>Hurray</h1>
+        <p>YOU WON THE GAME</p>
+        <button id="play-again-final">PLAY AGAIN</button>
+      </div>
+      
+    <script src="script.js"></script>
+  </body>
+</html>
