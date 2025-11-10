@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rock Paper Scissors</title>
     <link rel="stylesheet" href="style.css" />
-    
   </head>
   <body>
     <div class="container">
@@ -41,6 +40,7 @@
         </div>
       </div>
 
+      <!-- Result screen -->
       <div class="result-screen hide" id="result">
         <div class="result-pick">
           <p>YOU PICKED</p>
@@ -49,52 +49,53 @@
         <div class="result-text">
           <h2 id="result-message">YOU WIN AGAINST PC</h2>
           <button id="play-again">PLAY AGAIN</button>
-          <button id="next">NEXT</button>
+          
         </div>
         <div class="result-pick">
           <p>PC PICKED</p>
           <div id="computer-pick"></div>
         </div>
       </div>
+
       <!-- Rules Section -->
       <div class="rules-container">
         <div class="rules-box hide" id="rules-box">
           <h3>Game Rules</h3>
           <ul>
+            <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
             <li>
-              Rock beats scissors, scissors beat paper, and paper beats rock.
-            </li>
-            <li>
-              Agree ahead of time whether you’ll count off “rock, paper,
-              scissors, shoot” or just “rock, paper, scissors.”
+              Agree ahead of time whether you’ll count off “rock, paper, scissors,
+              shoot” or just “rock, paper, scissors.”
             </li>
             <li>
               Use rock, paper, scissors to settle minor decisions or simply play
               to pass the time.
             </li>
             <li>
-              If both players lay down the same hand, each player lays down
-              another hand.
+              If both players lay down the same hand, each player lays down another hand.
             </li>
           </ul>
           <button id="close-rules">X</button>
         </div>
         <button id="open-rules">RULES</button>
+        <button id="next">NEXT</button>
       </div>
     </div>
-      <div class="final-screen hide" id="final">
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="final-content">
+
+    <!-- Final screen -->
+    <div class="final-screen hide" id="final">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="final-content">
         <img src="./winner.png" width="120px" height="100px" alt="winner" />
         <h1>Hurray</h1>
         <p>YOU WON THE GAME</p>
         <button id="play-again-final">PLAY AGAIN</button>
       </div>
-      
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
