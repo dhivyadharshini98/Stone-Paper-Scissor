@@ -41,21 +41,24 @@
       </div>
 
       <!-- Result screen -->
-      <div class="result-screen hide" id="result">
-        <div class="result-pick">
-          <p>YOU PICKED</p>
-          <div id="user-pick"></div>
-        </div>
-        <div class="result-text">
-          <h2 id="result-message">YOU WIN AGAINST PC</h2>
-          <button id="play-again">PLAY AGAIN</button>
-          
-        </div>
-        <div class="result-pick">
-          <p>PC PICKED</p>
-          <div id="computer-pick"></div>
-        </div>
-      </div>
+      
+  <div class="result-screen hide" id="result">
+  <div class="result-pick">
+    <p>YOU PICKED</p>
+    <div id="user-pick" class="pick-wrapper"></div>
+  </div>
+
+  <div class="result-text">
+    <h2 id="result-message">YOU WIN AGAINST PC!</h2>
+    <button id="play-again">PLAY AGAIN</button>
+  </div>
+
+  <div class="result-pick">
+    <p>PC PICKED</p>
+    <div id="computer-pick" class="pick-wrapper"></div>
+  </div>
+</div>
+
 
       <!-- Rules Section -->
       <div class="rules-container">
@@ -82,20 +85,20 @@
       </div>
     </div>
 
+
     <!-- Final screen -->
-    <div class="final-screen hide" id="final">
-      <div class="star"></div>
-      <div class="star"></div>
-      <div class="star"></div>
-      <div class="star"></div>
-      <div class="star"></div>
-      <div class="final-content">
-        <img src="./winner.png" width="120px" height="100px" alt="winner" />
-        <h1>Hurray</h1>
-        <p>YOU WON THE GAME</p>
-        <button id="play-again-final">PLAY AGAIN</button>
-      </div>
+<div class="final-screen hide" id="final">
+  <div class="celebration-wrapper">
+    <img src="./star.png" alt="stars" class="stars-bg" />
+    <div class="trophy-container">
+      <img src="./tropy.png" alt="trophy" class="trophy" />
     </div>
+    <h1 class="final-title">HURRAY!</h1>
+    <p class="final-subtitle">YOU WON THE GAME</p>
+    <button id="play-again-final" class="final-btn">PLAY AGAIN</button>
+  </div>
+</div>
+
     <script src="script.js"></script>
   </body>
 </html>

@@ -304,217 +304,78 @@ button:hover {
   }
 }
 
+
 .final-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #8ccf52;
+  text-align: center;
+  z-index: 999;
+}
+
+.celebration-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  width: 100%;
-  height: 100%;
 }
 
-.final-screen h1 {
+.stars-bg {
+  width: 350px;
+  max-width: 80%;
+  position: relative;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.trophy-container {
+  margin-top: -60px;
+  position: relative;
+}
+
+.trophy {
+  width: 160px;
+  height: auto;
+  animation: bounceTrophy 1.8s infinite ease-in-out;
+}
+
+.final-title {
   font-size: 60px;
+  font-weight: 800;
+  color: #fff;
   margin: 10px 0;
-  animation: trophyGlow 2s infinite ease-in-out;
-  color: #fff;
+  animation: glowTitle 2s infinite alternate;
 }
 
-.final-screen p {
-  font-size: 20px;
+.final-subtitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
   margin-bottom: 25px;
-  color: #fff;
 }
 
-@keyframes trophyGlow {
-  0% {
-    text-shadow: 0 0 20px #fff, 0 0 40px #00ff73;
-  }
-
-  50% {
-    text-shadow: 0 0 40px #fff, 0 0 60px #00ff73;
-  }
-
-  100% {
-    text-shadow: 0 0 20px #fff, 0 0 40px #00ff73;
-  }
+.final-btn {
+  background: #fff;
+  color: black;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 40px;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-.star {
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  background-color: #ffd700;
-  background: url("https://upload.wikimedia.org/wikipedia/commons/1/18/Five-pointed_star.svg") no-repeat center/contain;
-  animation: floatStar 3s infinite ease-in-out;
+.final-btn:hover {
+  background: #f4f4f4;
+  transform: scale(1.05);
 }
 
-@keyframes floatStar {
-  0% {
-    transform: translateY(0) scale(1);
-  }
-
-  50% {
-    transform: translateY(-20px) scale(1.2);
-  }
-
-  100% {
-    transform: translateY(0) scale(1);
-  }
-}
-
-.star:nth-child(1) {
-  top: 20%;
-  left: 30%;
-  animation-delay: 0s;
-}
-
-.star:nth-child(2) {
-  top: 10%;
-  left: 50%;
-  animation-delay: 0.3s;
-}
-
-.star:nth-child(3) {
-  top: 25%;
-  left: 70%;
-  animation-delay: 0.6s;
-}
-
-.star:nth-child(4) {
-  top: 40%;
-  left: 40%;
-  animation-delay: 0.9s;
-}
-
-.star:nth-child(5) {
-  top: 35%;
-  left: 60%;
-  animation-delay: 1.2s;
-}
-
-@media (max-width: 600px) {
-  .header {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .game-area {
-    width: 260px;
-    height: 220px;
-  }
-
-  .choice {
-    width: 80px;
-    height: 80px;
-    border-width: 8px;
-  }
-}
-
-.triple-green-win {
-  position: relative;
-  display: inline-block;
-  z-index: 1;
-}
-
-.triple-green-win img {
-  position: relative;
-  z-index: 3;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-}
-
-.triple-green-win::before,
-.triple-green-win::after,
-.triple-green-win .ring3 {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-}
-
-.triple-green-win::before {
-  width: 100px;
-  height: 100px;
-  border: 14px solid #08930f;
-  animation: pulse1 2s infinite alternate;
-}
-
-.triple-green-win::after {
-  width: 140px;
-  height: 140px;
-  border: 14px solid #1db443;
-  animation: pulse2 2s infinite alternate 0.2s;
-}
-
-.triple-green-win .ring3 {
-  width: 150px;
-  height: 150px;
-  border: 14px solid #09a714;
-  position: absolute;
-  animation: pulse3 2s infinite alternate 0.4s;
-}
-
-@keyframes pulse1 {
-  0% {
-    opacity: 0.8;
-    transform: translate(-50%, -50%) scale(0.97);
-  }
-
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.07);
-  }
-
-  100% {
-    opacity: 0.8;
-    transform: translate(-50%, -50%) scale(0.97);
-  }
-}
-
-@keyframes pulse2 {
-  0% {
-    opacity: 0.7;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-
-  100% {
-    opacity: 0.7;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-}
-
-@keyframes pulse3 {
-  0% {
-    opacity: 0.6;
-    transform: translate(-50%, -50%) scale(0.93);
-  }
-
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.03);
-  }
-
-  100% {
-    opacity: 0.6;
-    transform: translate(-50%, -50%) scale(0.93);
-  }
-}
 
 .win-celebration {
   position: fixed;
@@ -541,3 +402,82 @@ button:hover {
     transform: scale(1.2);
   }
 }
+
+
+
+.ellipse-win {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 180px;
+  height: 180px;
+}
+
+
+.ellipse-win .ellipse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: winPulse 2.8s infinite ease-in-out;
+}
+
+.ellipse-win .layer1 {
+  width: 180px;
+  height: 180px;
+  background: #3b6720;
+  opacity: 0.95;
+  animation-delay: 0s;
+}
+
+.ellipse-win .layer2 {
+  width: 230px;
+  height: 230px;
+  background: rgba(29, 168, 43, 0.79);
+  animation-delay: 0.2s;
+}
+
+.ellipse-win .layer3 {
+  width: 280px;
+  height: 280px;
+  background: rgba(53, 192, 41, 0.39);
+  animation-delay: 0.4s;
+}
+
+
+.ellipse-win .icon {
+  position: relative;
+  z-index: 10;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ellipse-win .icon img {
+  width: 60px;
+  height: 60px;
+}
+
+
+@keyframes winPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+

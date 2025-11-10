@@ -12,15 +12,18 @@ const nextBtn = document.getElementById("next");
 let userScore = 0;
 let compScore = 0;
 
+
 window.onload = function () {
   const savedUserScore = localStorage.getItem("userScore");
   const savedCompScore = localStorage.getItem("compScore");
   if (savedUserScore !== null) userScore = parseInt(savedUserScore);
   if (savedCompScore !== null) compScore = parseInt(savedCompScore);
+
   userScoreEl.textContent = userScore;
   compScoreEl.textContent = compScore;
   nextBtn.classList.add("hide");
 };
+
 
 choices.forEach(choice => {
   choice.addEventListener("click", () => {
@@ -29,11 +32,14 @@ choices.forEach(choice => {
   });
 });
 
+
 function playRound(userChoice) {
   const options = ["rock", "paper", "scissors"];
   const compChoice = options[Math.floor(Math.random() * 3)];
+
   game.classList.add("hide");
   result.classList.remove("hide");
+
   const resultStatus = getWinner(userChoice, compChoice);
   displayChoices(userChoice, compChoice, resultStatus);
 
@@ -53,9 +59,11 @@ function playRound(userChoice) {
 
   userScoreEl.textContent = userScore;
   compScoreEl.textContent = compScore;
+
   localStorage.setItem("userScore", userScore);
   localStorage.setItem("compScore", compScore);
 }
+
 
 function getWinner(u, c) {
   if (u === c) return "tie";
@@ -68,22 +76,30 @@ function getWinner(u, c) {
   return "lose";
 }
 
+
 function displayChoices(userChoice, compChoice, resultStatus) {
   if (resultStatus === "win") {
+    
     userPickEl.innerHTML = `
-      <div class="triple-green-win">
-        <span class="ring3"></span>
-        <img src="${userChoice}.png" alt="${userChoice}" />
+      <div class="ellipse-win">
+        <div class="ellipse layer1"></div>
+        <div class="ellipse layer2"></div>
+        <div class="ellipse layer3"></div>
+        <img class="icon" src="${userChoice}.png" alt="${userChoice}" />
       </div>`;
     compPickEl.innerHTML = `<img src="${compChoice}.png" alt="${compChoice}">`;
   } else if (resultStatus === "lose") {
+    
     userPickEl.innerHTML = `<img src="${userChoice}.png" alt="${userChoice}">`;
     compPickEl.innerHTML = `
-      <div class="triple-green-win">
-        <span class="ring3"></span>
-        <img src="${compChoice}.png" alt="${compChoice}" />
+      <div class="ellipse-win">
+        <div class="ellipse layer1"></div>
+        <div class="ellipse layer2"></div>
+        <div class="ellipse layer3"></div>
+        <img class="icon" src="${compChoice}.png" alt="${compChoice}" />
       </div>`;
   } else {
+    
     userPickEl.innerHTML = `<img src="${userChoice}.png" alt="${userChoice}">`;
     compPickEl.innerHTML = `<img src="${compChoice}.png" alt="${compChoice}">`;
   }
@@ -92,9 +108,9 @@ function displayChoices(userChoice, compChoice, resultStatus) {
 document.getElementById("play-again").onclick = () => {
   result.classList.add("hide");
   game.classList.remove("hide");
-  document.querySelectorAll(".triple-green-win").forEach(el => el.remove());
   nextBtn.classList.add("hide");
 };
+
 
 nextBtn.onclick = () => showFinal();
 
@@ -116,11 +132,13 @@ function showFinal() {
   nextBtn.classList.add("hide");
 }
 
+
 const rulesBox = document.getElementById("rules-box");
 document.getElementById("open-rules").onclick = () =>
   rulesBox.classList.remove("hide");
 document.getElementById("close-rules").onclick = () =>
   rulesBox.classList.add("hide");
+
 
 function showCelebration() {
   const winEffect = document.createElement("div");
